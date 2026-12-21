@@ -12,6 +12,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { navigationLinks } from "@/components/core/navigation";
 import { BWestButton } from "../ui/b-west-button";
+import { openQuoteCalculator } from "@/utils/open-quote-calculator";
 
 /* ************************************************************
                         INTERFACES
@@ -26,6 +27,9 @@ interface BubbleMenuMobileProps {
                         COMPONENTS
 ************************************************************ */
 const BubbleMenuMobile = ({ isOpen, onClose, headerButtonText = "Start In 60 Seconds" }: BubbleMenuMobileProps) => {
+    /* ************************************************************
+                            RENDER
+    ************************************************************ */
     return (
         <AnimatePresence>
             {isOpen && (
@@ -139,7 +143,7 @@ const BubbleMenuMobile = ({ isOpen, onClose, headerButtonText = "Start In 60 Sec
                                 exit={{ opacity: 0, y: 20, transition: { delay: 0.1, duration: 0.2 } }}
                                 transition={{ delay: 0.8, duration: 0.3 }}
                             >
-                                <BWestButton text={headerButtonText} variant="inverted" onClick={() => window.location.href = '/contact'} className="w-full" />
+                                <BWestButton text={headerButtonText} variant="inverted" onClick={openQuoteCalculator} className="w-full" />
                             </motion.div>
 
                             {/* Social Links - Mobile */}

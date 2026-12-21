@@ -19,6 +19,8 @@ export type AdditionalFAQ = {
 };
 
 export type HomePageContent = {
+  homeFaqsExpanded?: boolean;
+  homeLayout?: import("./home-content").StoredHomeLayout;
   // Admin Section Titles
   adminSection1Title: string;
   adminSection2Title: string;

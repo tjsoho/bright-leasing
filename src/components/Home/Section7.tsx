@@ -1,5 +1,13 @@
+/* ************************************************************
+                        NOTES
+************************************************************ */
+// Homepage FAQ accordion with an editable link to the complete FAQ page.
 "use client";
 
+/* ************************************************************
+                        IMPORTS
+************************************************************ */
+import type { HomeLayout } from "@/app/home-content";
 import { HomePageProps } from "@/app/_config";
 import { motion, useInView } from "framer-motion";
 import React from "react";
@@ -11,18 +19,38 @@ import {
 } from "@/components/ui/accordion";
 import { RenderLineBreaks } from "@/utils/render-line-breaks";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 
+/* ************************************************************
+                        INTERFACES
+************************************************************ */
 interface Section7Props {
+	faq: HomeLayout["faq"];
 	content: HomePageProps["content"];
 }
 
-export default function Section7({ content }: Section7Props) {
+/* ************************************************************
+                        COMPONENTS
+************************************************************ */
+
+
+export default function Section7({ content, faq }: Section7Props) {
+    /* ************************************************************
+                            HOOKS
+    ************************************************************ */
+
 	const ref = React.useRef(null);
+	const initialFaqCount = Number(faq.visibleCount);
+	const [showAll, setShowAll] = React.useState(false);
+	const listId = React.useId();
 	const isInView = useInView(ref, {
-		amount: 0.3,
+		amount: "some",
+		once: true,
 	});
 
+    /* ************************************************************
+                            ANIMATION VARIANTS
+    ************************************************************ */
 	const titleVariants = {
 		hidden: {
 			opacity: 0,
@@ -110,6 +138,9 @@ export default function Section7({ content }: Section7Props) {
 
 	const faqs = [...staticFaqs, ...additionalFaqs];
 
+    /* ************************************************************
+                            RENDER
+    ************************************************************ */
 	return (
 		<section className="py-16 bg-white" ref={ref}>
 			<div className="max-w-4xl mx-auto px-4">
@@ -129,10 +160,11 @@ export default function Section7({ content }: Section7Props) {
 					initial="hidden"
 					animate={isInView ? "show" : "hidden"}
 				>
-					<Accordion type="single" collapsible className="w-full">
+					<Accordion id={listId} type="single" collapsible className="w-full">
 						{faqs.map((faq, index) => (
 							<motion.div
 								key={index}
+								hidden={!showAll && index >= initialFaqCount}
 								variants={faqVariants}
 							>
 								<AccordionItem
@@ -161,16 +193,28 @@ export default function Section7({ content }: Section7Props) {
 						))}
 					</Accordion>
 
-					{/* View All FAQs Link */}
+					{/********************** FAQ controls - Expand the list or visit the FAQ page ************************/}
 					<motion.div
 						variants={faqVariants}
-						className="mt-8 flex justify-center"
+						className="mt-8 flex flex-wrap items-center justify-center gap-6"
 					>
+						{faqs.length > initialFaqCount && (
+							<button
+								type="button"
+								aria-expanded={showAll}
+								aria-controls={listId}
+								onClick={() => setShowAll(current => !current)}
+								className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-brand-yellow px-5 py-3 text-brand-black font-semibold"
+							>
+								{showAll ? faq.fewer : faq.more}
+								<ChevronDown size={18} aria-hidden="true" className={showAll ? "rotate-180" : ""} />
+							</button>
+						)}
 						<Link
-							href="/faqs"
+							href={faq.linkUrl}
 							className="group flex items-center gap-2 text-sm text-gray-600 hover:text-brand-teal transition-colors duration-300"
 						>
-							<span>View All FAQs</span>
+							<span>{faq.linkText}</span>
 							<ArrowRight
 								size={16}
 								className="transition-transform duration-300 group-hover:translate-x-1"

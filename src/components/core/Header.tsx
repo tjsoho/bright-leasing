@@ -1,5 +1,13 @@
+/* ************************************************************
+                        NOTES
+************************************************************ */
+// Public header with navigation on the left and quote and menu controls on the right.
 "use client";
 
+/* ************************************************************
+                        IMPORTS
+************************************************************ */
+import { openQuoteCalculator } from "@/utils/open-quote-calculator";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -9,11 +17,21 @@ import { BWestSmallButton } from "../ui/b-west-small";
 import BubbleMenu from "./BubbleMenu";
 import BubbleMenuMobile from "./BubbleMenuMobile";
 
+/* ************************************************************
+                        INTERFACES
+************************************************************ */
 interface HeaderProps {
   headerButtonText?: string;
+  phone: string;
 }
 
-const Header = ({ headerButtonText = "Start in 60 Seconds" }: HeaderProps) => {
+/* ************************************************************
+                        COMPONENTS
+************************************************************ */
+const Header = ({ phone, headerButtonText = "Start in 60 Seconds" }: HeaderProps) => {
+  /* ************************************************************
+                          HOOKS
+  ************************************************************ */
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const pathname = usePathname();
@@ -22,16 +40,16 @@ const Header = ({ headerButtonText = "Start in 60 Seconds" }: HeaderProps) => {
     setIsLoaded(true);
   }, []);
 
+  const phoneHref = "tel:" + phone.replace(/[^+0-9]/g, "");
+
   // Don't render header on admin pages
   if (pathname?.startsWith("/admin")) {
     return null;
   }
 
-  // coding notes format
-
-  /************************************************************
-    RENDER
-  ************************************************************/
+  /* ************************************************************
+                          RENDER
+  ************************************************************ */
 
   return (
     <>
@@ -61,7 +79,7 @@ const Header = ({ headerButtonText = "Start in 60 Seconds" }: HeaderProps) => {
                 <Link href="/" className="flex items-center gap-3">
                   <Image
                     src="/images/brightlogo.png"
-                    alt="Logo"
+                    alt="Bright Leasing home"
                     width={120}
                     height={100}
                     className="w-[80%] lg:w-full h-auto"
@@ -118,9 +136,10 @@ const Header = ({ headerButtonText = "Start in 60 Seconds" }: HeaderProps) => {
 						Right Column - Desktop Action Buttons
 					************************************************************/}
           <div className="hidden lg:flex items-center gap-4 bg-brand-cream rounded-full px-6 py-5 flex-shrink-0">
+            <a href={phoneHref} className="text-brand-black font-semibold text-sm hover:underline">{phone}</a>
             <BWestSmallButton
               text={headerButtonText}
-              onClick={() => (window.location.href = "/contact")}
+              onClick={openQuoteCalculator}
             />
             {/* <button className=" border border-brand-black rounded-full text-brand-black hover:bg-brand-black hover:text-white transition-colors text-sm px-8 py-2">
 							Login
@@ -131,7 +150,7 @@ const Header = ({ headerButtonText = "Start in 60 Seconds" }: HeaderProps) => {
                   setIsMenuOpen(true);
                 }}
                 className="w-10 h-10 border border-brand-black rounded-full flex items-center justify-center hover:bg-brand-black hover:text-white transition-colors relative z-20"
-                aria-label="Scroll to Section 3"
+                aria-label="Open menu"
               >
                 <svg
                   className="w-5 h-5"
@@ -158,7 +177,10 @@ const Header = ({ headerButtonText = "Start in 60 Seconds" }: HeaderProps) => {
           {/* ************************************************************
 						Right Column - Mobile Menu Button
 					************************************************************/}
-          <div className="lg:hidden relative bg-brand-teal rounded-full p-2 flex-shrink-0 ml-auto">
+          <a href={phoneHref} className="ml-auto mr-2 lg:hidden rounded-full bg-brand-cream text-brand-black px-2 py-3 text-xs font-semibold whitespace-nowrap">
+            {phone}
+          </a>
+          <div className="lg:hidden relative bg-brand-teal rounded-full p-2 flex-shrink-0">
             <button
               onClick={() => {
                 setIsMenuOpen(!isMenuOpen);
@@ -192,4 +214,7 @@ const Header = ({ headerButtonText = "Start in 60 Seconds" }: HeaderProps) => {
   );
 };
 
+/* ************************************************************
+                        EXPORTS
+************************************************************ */
 export default Header;

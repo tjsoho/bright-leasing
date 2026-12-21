@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bright Leasing | Novated lease calculator</title>
+<link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+<main aria-labelledby="quickTitle" id="quick">
+<div class="quickhead"><img alt="Bright Leasing" class="native-logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" onload="this.hidden=false;this.nextElementSibling.hidden=true;" src="/images/brightlogo.png"/><span class="logo-fallback" hidden="">Bright Leasing</span>
+<button aria-label="Close" class="close" id="closeQuote" type="button">×</button></div>
+<div class="quickbody">
+<div id="estimatePanel">
+<h2 id="quickTitle">What could your next car cost?</h2>
+<p class="intro">See an instant estimate of the impact on your take-home pay.</p>
+<div aria-label="Vehicle budget" class="quicktabs" id="quickTabs"></div>
+<div class="quicklayout">
+<div>
+<div class="quickfields">
+<div>
+<label for="qp">Car price ($)</label>
+<input id="qp" inputmode="numeric" max="250000" min="15000" step="1" type="number" value="60000"/></div>
+<div>
+<label for="qs">Annual salary before tax ($)</label>
+<input id="qs" inputmode="numeric" max="1000000" min="30000" step="1000" type="number" value="100000"/></div>
+<div>
+<label for="qf">Vehicle type</label>
+<select id="qf">
+<option value="standard">Petrol / diesel</option>
+<option value="hybrid">Hybrid / plug-in hybrid</option>
+<option value="electric">Electric (EV)</option>
+<option value="ute">Ute / 4WD</option></select></div>
+<div>
+<label for="qy">I get paid</label>
+<select id="qy">
+<option>Weekly</option>
+<option selected="">Fortnightly</option>
+<option>Monthly</option></select></div></div>
+<details id="options">
+<summary>Adjust lease term or kilometres <span style="font-weight:400;color:#607477">(optional)</span></summary>
+<div class="quickfields">
+<div>
+<label for="qt">Lease term</label>
+<select id="qt">
+<option value="1">1 year</option>
+<option value="2">2 years</option>
+<option value="3">3 years</option>
+<option value="4">4 years</option>
+<option selected="" value="5">5 years</option></select></div>
+<div>
+<label for="qk">Annual kilometres</label>
+<select id="qk">
+<option value="10000">10,000 km</option>
+<option selected="" value="15000">15,000 km</option>
+<option value="20000">20,000 km</option>
+<option value="25000">25,000 km</option>
+<option value="30000">30,000 km</option></select></div></div></details>
+<p class="micro" id="defaultsText">Example inputs: $100,000 salary, 5 years, 15,000 km/year. Change these to suit you.</p></div>
+<div aria-live="polite" class="quickresult"><span class="kicker">Your estimated take-home pay impact</span>
+<div class="cost" id="quickCost">—</div>
+<div class="under" id="quickUnder">Includes finance, estimated running costs and tax benefits.</div>
+<div class="saving" id="quickSavingRow"><span>Estimated annual tax &amp; GST benefits</span><strong id="quickSaving">—</strong></div>
+<p class="micro" id="gstNote" style="margin:-5px 0 12px">Includes provisional GST estimates; actual credits and savings need confirmation.</p>
+<div class="alert" hidden="" id="quickWarn"></div>
+<h3 style="font-size:17px;margin:14px 0 5px">Things could look even brighter.</h3>
+<p class="under" style="margin:0 0 12px">Let us explore your options and tailor a novated lease around you.</p>
+<button class="btn" id="showLead" type="button">Personalise my quote →</button>
+<p class="micro">Expert guidance. No obligation.</p></div></div>
+<details id="compare">
+<summary id="compareHeading">Compare with a car loan</summary>
+<div class="quickfields">
+<div><label for="leaseRate">Lease rate (% p.a.)</label><input id="leaseRate" min="0" max="40" step="0.01" type="number" required></div>
+<div><label for="loanRate">Loan rate (% p.a.)</label><input id="loanRate" min="0" max="40" step="0.01" type="number" required></div>
+<div><label for="loanFee">Upfront loan fee ($)</label><input id="loanFee" min="0" max="10000" type="number" required></div>
+<div><label for="monthlyFee">Monthly loan fee ($)</label><input id="monthlyFee" min="0" max="500" type="number" required></div>
+</div>
+<p id="compareError" class="alert" role="alert" hidden>Check the highlighted inputs and car estimate to compare costs.</p>
+<div id="comparisonResults">
+<table><caption id="comparisonCaption"></caption>
+<thead><tr><th scope="col">Estimated cost</th><th id="leaseLabel" scope="col">Novated lease</th><th id="loanLabel" scope="col">Car loan</th></tr></thead>
+<tbody id="comparisonRows"></tbody></table>
+<p id="comparisonGap" role="status"></p>
+</div>
+<p class="micro">Same car and term, no deposit. Loan payments are monthly with no balloon. Lease uses two deferred months. Pay figures are averages, including running costs and recurring fees. Upfront fees and the lease residual are included only in totals. Both totals assume you keep the car, with no resale value deducted. Tax effects are already included. Figures rounded independently.</p>
+<p class="micro" id="comparisonNote"></p>
+</details>
+<details class="assumptions">
+<summary>Estimate assumptions &amp; important information</summary>
+<p id="quickAssumptions"></p><p>Assumes a participating employer, Australian resident tax rates for 2026–27, flat 2% Medicare levy, full-year statutory ECM or assumed EV exemption, employer GST recovery, sample running costs and fees, and a GST-inclusive residual based on entered price. No HELP, MLS, reportable fringe benefit impacts or automatic luxury adjustments. Actual vehicle costs, GST/FBT bases, rates and eligibility may differ. The $95,000 EV cut-off is a calculator assumption, not the statutory threshold or a guarantee of exemption. Actual eligibility depends on the relevant LCT value and other conditions. Announced changes from April 2027 may affect eligibility and future costs; the model does not include those changes. The exemption is not guaranteed for the full lease term. Not a formal quote or finance approval.</p></details></div>
+<div class="leadform" hidden="" id="leadPanel">
+<h3 id="leadTitle">Your brighter tomorrow starts here.</h3>
+<p class="intro" id="leadIntro">Leave your details and a Bright Leasing consultant will be in touch to refine your estimate and explore your options.</p>
+<form id="leadForm" method="post">
+<input type="checkbox" name="botcheck" id="leadBotcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+<div class="leadfields">
+<div>
+<label for="ln">Your name <span aria-hidden="true">*</span></label>
+<input autocomplete="name" id="ln" placeholder="Full name" required=""/></div>
+<div>
+<label for="lc">Company</label>
+<input autocomplete="organization" id="lc" placeholder="Company or employer"/></div>
+<div>
+<label for="lm">Mobile number <span aria-hidden="true">*</span></label>
+<input autocomplete="tel" id="lm" placeholder="04xx xxx xxx" type="tel" required=""/></div>
+<div>
+<label for="le">Email address <span aria-hidden="true">*</span></label>
+<input autocomplete="email" id="le" placeholder="you@example.com" type="email" required=""/></div></div>
+<p class="micro">Enter your name, mobile number and email. By submitting you request contact about your enquiry. <a href="https://www.brightleasing.com.au/privacy-policy" rel="noopener" target="_blank">Privacy policy</a> and <a href="https://www.brightleasing.com.au/terms-and-conditions" rel="noopener" target="_blank">terms and conditions</a>.</p>
+<div class="leaderror" id="leadError" role="alert"></div>
+<button class="btn" id="leadSubmit" type="submit">Request my Bright Quote →</button>
+<p class="micro">Expert guidance. No obligation.</p>
+<p class="micro">Your details will be sent to Bright Leasing so we can respond to your enquiry.</p></form>
+<div class="success" hidden="" id="leadSuccess" tabindex="-1" role="status"><strong>Thanks! Your enquiry has been received.</strong><p>If you have questions, call <a href="tel:1300988938">1300 988 938</a>.</p></div></div></div></main>
+<script type="module" src="calculator.js"></script>
+</body>
+</html>

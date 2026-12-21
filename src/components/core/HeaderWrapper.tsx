@@ -7,6 +7,7 @@
 /* ************************************************************
                         IMPORTS
 ************************************************************ */
+import { getHomeLayout } from "@/app/home-content";
 import getPage from "@/server-actions/page";
 import { homePageFallbackData, HomePageProps } from "@/app/_config";
 import Header from "./Header";
@@ -24,6 +25,6 @@ export default async function HeaderWrapper() {
                               RENDER
     ************************************************************ */
     return (
-        <Header headerButtonText={homePage.content.headerButtonText} />
+        <Header phone={getHomeLayout(homePage.content).header.phone} headerButtonText={homePage.content.headerButtonText} />
     );
 }

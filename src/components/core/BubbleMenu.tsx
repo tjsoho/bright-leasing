@@ -12,6 +12,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { navigationLinks } from "@/components/core/navigation";
 import { BWestButton } from "../ui/b-west-button";
+import { openQuoteCalculator } from "@/utils/open-quote-calculator";
 
 /* ************************************************************
                         INTERFACES
@@ -26,6 +27,9 @@ interface BubbleMenuProps {
                         COMPONENTS
 ************************************************************ */
 const BubbleMenu = ({ isOpen, onClose, headerButtonText = "Start In 60 Seconds" }: BubbleMenuProps) => {
+    /* ************************************************************
+                            RENDER
+    ************************************************************ */
     return (
         <AnimatePresence>
             {isOpen && (
@@ -217,7 +221,7 @@ const BubbleMenu = ({ isOpen, onClose, headerButtonText = "Start In 60 Seconds" 
                                 exit={{ opacity: 0, scale: 0.8, transition: { delay: 0.1, duration: 0.2 } }}
                                 transition={{ delay: 0.7, duration: 0.3 }}
                             >
-                                <BWestButton text={headerButtonText} variant="inverted" onClick={() => window.location.href = '/contact'} className="w-1/4" />
+                                <BWestButton text={headerButtonText} variant="inverted" onClick={openQuoteCalculator} className="w-1/4" />
                             </motion.div>
                         </motion.div>
 
