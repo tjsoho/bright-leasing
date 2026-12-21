@@ -117,7 +117,7 @@ export default function Hero({ content }: HeroProps) {
                     <div className="max-w-xl">
                         <motion.h1
                             variants={titleVariants}
-                            className={`text-red-600 mb-4 leading-none ${content.heroTitleBold ? 'h1-bold' : 'h1'}`}
+                            className={`text-brand-black mb-4 leading-none ${content.heroTitleBold ? 'h1-bold' : 'h1'}`}
                         >
                             <RenderLineBreaks text={content.heroTitle} />
                         </motion.h1>
