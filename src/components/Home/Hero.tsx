@@ -1,5 +1,13 @@
+/* ************************************************************
+                        NOTES
+************************************************************ */
+// Homepage hero with animated copy and a call to action on the left.
+// The image sits on the right on desktop and above the copy on mobile.
 "use client";
 
+/* ************************************************************
+                        IMPORTS
+************************************************************ */
 import { HomePageProps } from "@/app/_config";
 import { motion, useInView } from "framer-motion";
 import React from "react";
@@ -7,16 +15,28 @@ import Image from "next/image";
 import { BWestButton } from "@/components/ui/b-west-button";
 import { RenderLineBreaks } from "@/utils/render-line-breaks";
 
+/* ************************************************************
+                        INTERFACES
+************************************************************ */
 interface HeroProps {
     content: HomePageProps["content"];
 }
 
+/* ************************************************************
+                        COMPONENTS
+************************************************************ */
 export default function Hero({ content }: HeroProps) {
+    /* ************************************************************
+                            HOOKS
+    ************************************************************ */
     const ref = React.useRef(null);
     const isInView = useInView(ref, {
         amount: 0.3, // Trigger when 30% of the element is in view
     });
 
+    /* ************************************************************
+                            ANIMATION VARIANTS
+    ************************************************************ */
     const textVariants = {
         initial: { opacity: 0, y: 10 },
         animate: {
@@ -76,6 +96,9 @@ export default function Hero({ content }: HeroProps) {
         },
     };
 
+    /* ************************************************************
+                            RENDER
+    ************************************************************ */
     return (
         <section className="pb-8 mt-0 " ref={ref}>
             {/* ***************************************************************
@@ -83,7 +106,7 @@ export default function Hero({ content }: HeroProps) {
             ****************************************************************/}
             <div className="flex flex-col lg:flex-row w-full items-center justify-center bg-white px-2">
                 {/* ***************************************************************
-                    CONTENT SECTION - Left side
+                    LEFT CONTAINER - Heading, introduction and call to action
                 ****************************************************************/}
                 <motion.div
                     initial="initial"
@@ -94,7 +117,7 @@ export default function Hero({ content }: HeroProps) {
                     <div className="max-w-xl">
                         <motion.h1
                             variants={titleVariants}
-                            className={`text-brand-black mb-4 leading-none ${content.heroTitleBold ? 'h1-bold' : 'h1'}`}
+                            className={`text-red-600 mb-4 leading-none ${content.heroTitleBold ? 'h1-bold' : 'h1'}`}
                         >
                             <RenderLineBreaks text={content.heroTitle} />
                         </motion.h1>
@@ -118,7 +141,7 @@ export default function Hero({ content }: HeroProps) {
                 </motion.div>
 
                 {/* ***************************************************************
-                    IMAGE SECTION - Right side
+                    RIGHT CONTAINER - Hero image
                 ****************************************************************/}
                 <motion.div
                     initial="initial"
